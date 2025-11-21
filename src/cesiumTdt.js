@@ -35010,11 +35010,11 @@
                     var t = {
                         left: {
                             mode: P("0x136"),
-                            direction: e[P("0x137")][P("0x138")]
+                            direction: e["SplitDirection"][P("0x138")],
                         },
                         right: {
                             mode: P("0x136"),
-                            direction: e[P("0x137")][P("0x139")]
+                            direction: e["SplitDirection"][P("0x139")],
                         },
                         top: { mode: "top-bottom", direction: 1 },
                         bottom: { mode: P("0x13a"), direction: -1 },
@@ -54740,7 +54740,7 @@
                                 )),
                                 (this[P("0x9fc")] = new e[P("0x766")]()),
                                 (this[P("0x48b")] = !1),
-                                (this[P("0xa82")] = e.when[P("0x9ef")]()),
+                                (this[P("0xa82")] = e[P("0x9ef")]()),
                                 (this._proxy = i.proxy),
                                 (this._terrainDataStructure = {
                                     heightScale: 0.001,
@@ -54786,7 +54786,7 @@
                                         (o[P("0xaa3")] = !1),
                                         o.send(null),
                                         (i = o),
-                                        (r = e[P("0x9ee")].defer()),
+                                        (r = e.defer()),
                                         (i.onreadystatechange = function () {
                                             if (4 === i[P("0xaa6")])
                                                 if (200 === i[P("0xaa7")]) {
@@ -55036,7 +55036,7 @@
                                             })(provider, e, a, r, o);
                                         });
                                     var f = this;
-                                    return e[P("0x9ee")](l, function (t) {
+                                    return l.then((t) => {
                                         var i = f.transformBuffer(t);
                                         if (e.defined(i)) {
                                             var s = new e[P("0xa64")]({
@@ -62663,7 +62663,7 @@
                                 this[P("0x42")][P("0x17d")][P("0x17f")](this),
                                     e[P("0x22b")](this);
                             });
-                    })(window[P("0xfd")]),
+                    })(window.Cesium),
                     (function (e) {
                         var t = e[P("0x102")];
                         function i(i) {
@@ -62682,7 +62682,7 @@
                                     : [3, 5, 3, 5]),
                                 (this[P("0xe20")] = !!i[P("0xe20")]),
                                 (this[P("0xa4e")] = i.subdomains),
-                                e[P("0x71")](this[P("0xa4e")])
+                                Array.isArray(this[P("0xa4e")])
                                     ? (this[P("0xa4e")] = this[P("0xa4e")].slice())
                                     : e[P("0x14")](this[P("0xa4e")]) &&
                                         0 < this[P("0xa4e")][P("0x0")]
@@ -62697,7 +62697,7 @@
                             var r = e[P("0x75c")]();
                             (this[P("0xe25")] = P("0xe26") + r),
                                 (this[P("0xe27")] = "GEO_WTFS_LABEL_ROAD_" + r),
-                                (this[P("0x13b")][P("0x7e")].percentageChanged = 0.18),
+                                (this.viewer.camera.percentageChanged = 0.18),
                                 this.bindEvent();
                         }
                         function r(e, t) {
