@@ -54874,6 +54874,7 @@
                                 },
                             },
                         }),
+                            // 该函数推测为：https://cesium.com/learn/cesiumjs/ref-doc/CesiumTerrainProvider.html#requestTileGeometry
                             (t[P("0x5")][P("0xa91")] = function (r, o, a, s) {
                                 if (!this.ready) throw new e.DeveloperError(P("0xa8f"));
                                 1 < this[P("0xa7f")] &&
@@ -54894,7 +54895,22 @@
                                         h = this[P("0xa94")];
                                     if (
                                         (e.defined(h) && (u = h[P("0xa95")](u)),
-                                            (s = e[P("0x102")](s, !0)))
+                                            // e[P("0x102")] === defaultValue
+                                            // s是Cesium.Request实例
+                                            (s = e[P("0x102")](s, {
+                                                cancelFunction: undefined,
+                                                cancelled: false,
+                                                deferred: undefined,
+                                                priority: 0,
+                                                priorityFunction: undefined,
+                                                requestFunction: undefined,
+                                                serverKey: undefined,
+                                                state: 0,
+                                                throttle: false,
+                                                throttleByServer: true,
+                                                type: 0,
+                                                url: undefined,
+                                            })))
                                     ) {
                                         if (((l = i(u, s)), !e.defined(l))) return;
                                     } else l = i(u);
