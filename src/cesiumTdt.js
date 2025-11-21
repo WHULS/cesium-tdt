@@ -7,6 +7,23 @@
                 ? (exports.cesiumTdt = t())
                 : (e.cesiumTdt = t());
 })(window, function () {
+    function defaultValue(a, b) {
+        this.EMPTY_OBJECT = Object.freeze({})
+        if (a !== undefined && a !== null) {
+            return a
+        }
+        return b
+    }
+    if (Cesium) {
+        if (!Cesium.defaultValue) {
+            Cesium.defaultValue = defaultValue
+        }
+    }
+    if (window.Cesium) {
+        if (!window.Cesium.defaultValue) {
+            window.Cesium.defaultValue = defaultValue
+        }
+    }
     return (function (e) {
         var t = {};
         function i(r) {
