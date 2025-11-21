@@ -1,0 +1,19 @@
+{
+  "name": "cesium-tdt",
+  "version": "1.91.0",
+  "description": "适配最新cesium版本的天地图地形插件。",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "keywords": [
+    "cesium",
+    "tianditu",
+    "CesiumJS",
+    "tdt"
+  ],
+  "author": "whuls<hayzlsls@163.com>",
+  "license": "MIT",
+  "dependencies": {
+    "uglify-js": "^3.19.3"
+  }
+}
